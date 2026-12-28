@@ -23,7 +23,9 @@ function cancelIdle(id: number) {
 }
 
 export default function ConfettiEffect() {
-  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+  const [size, setSize] = useState<{ width: number; height: number } | null>(
+    null,
+  );
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -32,7 +34,8 @@ export default function ConfettiEffect() {
     let stopTimer: number | undefined;
 
     const idleId = scheduleIdle(() => {
-      const update = () => setSize({ width: window.innerWidth, height: window.innerHeight });
+      const update = () =>
+        setSize({ width: window.innerWidth, height: window.innerHeight });
       update();
       window.addEventListener("resize", update);
       removeResize = () => window.removeEventListener("resize", update);

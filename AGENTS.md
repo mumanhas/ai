@@ -15,6 +15,9 @@ Next.js (App Router), React, TypeScript e CSS puro.
 - `npm run dev` — servidor de desenvolvimento
 - `npm run build` — build de produção (rode antes de finalizar mudanças)
 - `npm run start` — serve o build de produção
+- `npm run lint` — roda o ESLint
+- `npm run format` — formata os arquivos com Prettier
+- `npm run format:check` — verifica a formatação sem alterar arquivos
 
 Use sempre `npm` (o projeto tem `package-lock.json`).
 
@@ -22,10 +25,13 @@ Use sempre `npm` (o projeto tem `package-lock.json`).
 
 - `app/layout.tsx` — `<html>`/`<body>`, fontes via `next/font`, metadados e viewport
 - `app/page.tsx` — página inicial (Server Component) e leitura da API pública do TabNews
-- `app/confetti.tsx` — animação de confete (Client Component com `react-confetti`)
+- `app/confetti.tsx` — animação de confete (Client Component; `react-confetti` carregado dinamicamente em idle time)
 - `app/globals.css` — estilos globais, animações e responsividade
+- `app/icon.svg` — favicon
 - `public/` — arquivos estáticos servidos a partir da raiz (quando houver)
-- `old/` — snapshot da página inicial anterior, fora do build
+- `old/` — snapshot da página inicial anterior, fora do build, do lint e da formatação
+- `eslint.config.mjs` — configuração do ESLint (flat config: `core-web-vitals`, TypeScript e Prettier)
+- `.prettierrc.json` / `.prettierignore` — configuração e arquivos ignorados pelo Prettier
 
 ## Convenções
 
@@ -37,5 +43,7 @@ Use sempre `npm` (o projeto tem `package-lock.json`).
   desnecessárias.
 - Textos da interface em pt-BR. Preserve acessibilidade (ARIA, foco por teclado,
   `prefers-reduced-motion`).
+- Rode `npm run lint` e `npm run format:check` (ou `npm run format`) antes de
+  finalizar mudanças.
 - Nunca commite segredos ou configurações locais (`.env*`,
-  `.claude/settings.local.json`).
+  `.claude/settings.local.json`, `.claude.json`).

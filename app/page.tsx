@@ -7,7 +7,9 @@ export const revalidate = 3600;
 
 async function getTotalContents(): Promise<number | null> {
   try {
-    const response = await fetch(CONTENTS_API_URL, { next: { revalidate: 3600 } });
+    const response = await fetch(CONTENTS_API_URL, {
+      next: { revalidate: 3600 },
+    });
     if (!response.ok) return null;
     const total = Number(response.headers.get("x-pagination-total-rows"));
     return Number.isFinite(total) && total > 0 ? total : null;
@@ -28,12 +30,20 @@ export default async function Home() {
       </h1>
       {total !== null ? (
         <p className="count">
-          <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no TabNews, de Filipe Deschamps
+          <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados
+          no TabNews, de Filipe Deschamps
         </p>
       ) : (
-        <p className="count">Não foi possível carregar o total de conteúdos agora.</p>
+        <p className="count">
+          Não foi possível carregar o total de conteúdos agora.
+        </p>
       )}
-      <a className="cta" href={TABNEWS_URL} target="_blank" rel="noopener noreferrer">
+      <a
+        className="cta"
+        href={TABNEWS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Visitar o site oficial <span aria-hidden="true">↗</span>
       </a>
     </main>
