@@ -4,9 +4,10 @@ Guia rápido para agentes que trabalharem neste repositório.
 
 ## Projeto
 
-Landing page de página única ("site em breve") com um mini jogo de caça-palavras
-que desbloqueia a página principal. Construído com Next.js (App Router), React,
-TypeScript e CSS puro.
+Página "Em construção" do TabNews: exibe a frase "Estamos reconstruindo o
+TabNews", o total de conteúdos publicado (lido da API pública do TabNews), um
+link para o site oficial e uma animação de confete ao carregar. Construído com
+Next.js (App Router), React, TypeScript e CSS puro.
 
 ## Comandos
 
@@ -20,9 +21,11 @@ Use sempre `npm` (o projeto tem `package-lock.json`).
 ## Estrutura
 
 - `app/layout.tsx` — `<html>`/`<body>`, fontes via `next/font`, metadados e viewport
-- `app/page.tsx` — página e interações (Client Component)
+- `app/page.tsx` — página inicial (Server Component) e leitura da API pública do TabNews
+- `app/confetti.tsx` — animação de confete (Client Component com `react-confetti`)
 - `app/globals.css` — estilos globais, animações e responsividade
-- `public/assets/` — imagens e arquivos estáticos servidos a partir de `/assets/...`
+- `public/` — arquivos estáticos servidos a partir da raiz (quando houver)
+- `old/` — snapshot da página inicial anterior, fora do build
 
 ## Convenções
 
