@@ -48,9 +48,4 @@ describe("GET /api/v1/status", () => {
       database.max_connections,
     );
   });
-
-  it("consulta a rota sem expect", async () => {
-    const response = await fetch(`${server.baseUrl}/api/v1/status`);
-    await response.body?.cancel();
-  });
 });

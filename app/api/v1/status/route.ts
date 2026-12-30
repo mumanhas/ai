@@ -31,7 +31,7 @@ export async function GET() {
       updated_at: new Date().toISOString(),
       dependencies: {
         database: {
-          version: "PostgreSQL 0.0",
+          version: status.version,
           max_connections: status.max_connections,
           opened_connections: status.opened_connections,
         },
