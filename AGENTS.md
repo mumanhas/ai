@@ -18,6 +18,8 @@ Next.js (App Router), React, TypeScript e CSS puro.
 - `npm run lint` — roda o ESLint
 - `npm run format` — formata os arquivos com Prettier
 - `npm run format:check` — verifica a formatação sem alterar arquivos
+- `npm test` — build de produção + testes E2E com Vitest (exige PostgreSQL local
+  rodando, configurado via `.env.development` ou `DATABASE_URL`)
 
 Use sempre `npm` (o projeto tem `package-lock.json`).
 
@@ -28,6 +30,9 @@ Use sempre `npm` (o projeto tem `package-lock.json`).
 - `app/confetti.tsx` — animação de confete (Client Component; `react-confetti` carregado dinamicamente em idle time)
 - `app/globals.css` — estilos globais, animações e responsividade
 - `app/icon.svg` — favicon
+- `app/api/v1/status/route.ts` — rota de status com data atual e métricas do banco
+- `tests/` — testes E2E (servidor real via `next start` e banco real)
+- `tests/helpers/next-server.ts` — sobe e encerra o servidor Next.js nos testes
 - `public/` — arquivos estáticos servidos a partir da raiz (quando houver)
 - `old/` — snapshot da página inicial anterior, fora do build, do lint e da formatação
 - `eslint.config.mjs` — configuração do ESLint (flat config: `core-web-vitals`, TypeScript e Prettier)
@@ -45,5 +50,7 @@ Use sempre `npm` (o projeto tem `package-lock.json`).
   `prefers-reduced-motion`).
 - Rode `npm run lint` e `npm run format:check` (ou `npm run format`) antes de
   finalizar mudanças.
+- Toda rota de API precisa de um teste E2E em `tests/`, que acessa o servidor
+  real (`next start`) e o banco de dados real — sem mocks de servidor ou banco.
 - Nunca commite segredos ou configurações locais (`.env*`,
   `.claude/settings.local.json`, `.claude.json`).
