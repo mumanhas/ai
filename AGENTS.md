@@ -38,6 +38,14 @@ Use sempre `npm` (o projeto tem `package-lock.json`).
 - `eslint.config.mjs` — configuração do ESLint (flat config: `core-web-vitals`, TypeScript e Prettier)
 - `.prettierrc.json` / `.prettierignore` — configuração e arquivos ignorados pelo Prettier
 
+## Git (GitHub Flow)
+
+- Siga o GitHub Flow: crie uma branch a partir da branch principal (`main`)
+  atualizada (`git fetch origin && git switch main && git pull`), faça as
+  mudanças nela e abra uma PR para a `main`.
+- Após o merge da PR, apague a branch local e a remota
+  (`git branch -d <branch>` e `git push origin --delete <branch>`).
+
 ## Convenções
 
 - Siga o App Router: use Server Components por padrão e `"use client"` apenas
